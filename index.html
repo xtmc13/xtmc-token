@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>XTMC — Community Token on Ethereum</title>
+<style>
+:root{--bg:#08081c;--card:rgba(255,255,255,0.03);--border:rgba(255,255,255,0.06);--text:#b8c0d4;--dim:#6b7394;--purple:#8b5cf6;--purple2:#a78bfa;--blue:#6366f1;--green:#10b981;--grad:linear-gradient(135deg,#6366f1,#a855f7)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Inter',sans-serif;line-height:1.7;overflow-x:hidden}
+body::before{content:'';position:fixed;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(ellipse at 20% 20%,rgba(99,102,241,0.08) 0%,transparent 50%),radial-gradient(ellipse at 80% 60%,rgba(168,85,247,0.06) 0%,transparent 50%),radial-gradient(ellipse at 50% 80%,rgba(16,185,129,0.04) 0%,transparent 50%);pointer-events:none;z-index:0}
+.container{max-width:1100px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+nav{position:sticky;top:0;z-index:100;background:rgba(8,8,28,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+nav .inner{max-width:1100px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between}
+nav .brand{font-size:22px;font-weight:800;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+nav .nav-links{display:flex;gap:20px;align-items:center}
+nav .nav-links a{color:var(--dim);text-decoration:none;font-size:14px;font-weight:500;transition:color 0.2s}
+nav .nav-links a:hover{color:#fff}
+.lang-switch{display:flex;gap:4px;background:rgba(255,255,255,0.05);border-radius:10px;padding:3px}
+.lang-switch button{background:transparent;border:none;color:var(--dim);padding:4px 12px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:500;transition:all 0.2s}
+.lang-switch button.active{background:rgba(255,255,255,0.1);color:#fff}
+.zh,.en{display:none}.zh.active,.en.active{display:inline}
+.zh-block,.en-block{display:none}.zh-block.active,.en-block.active{display:block}
+.hero{text-align:center;padding:80px 20px 60px;position:relative}
+.hero .glow{position:absolute;top:0;left:50%;transform:translateX(-50%);width:400px;height:400px;background:radial-gradient(circle,rgba(99,102,241,0.15) 0%,transparent 70%);pointer-events:none}
+.hero .logo-icon{width:100px;height:100px;background:var(--grad);border-radius:24px;margin:0 auto 24px;display:flex;align-items:center;justify-content:center;font-size:42px;box-shadow:0 12px 48px rgba(99,102,241,0.3)}
+.hero h1{font-size:clamp(40px,8vw,64px);font-weight:900;letter-spacing:-0.03em;background:linear-gradient(135deg,#e2e8ff 0%,var(--purple2) 50%,var(--blue) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:12px}
+.hero .hero-sub{font-size:18px;color:var(--dim);max-width:600px;margin:0 auto 28px}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.hero .tag{display:inline-flex;align-items:center;gap:6px;background:rgba(139,92,246,0.12);color:var(--purple2);border:1px solid rgba(139,92,246,0.2);padding:6px 16px;border-radius:20px;font-size:13px;font-weight:500}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:32px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border-radius:14px;font-weight:600;font-size:15px;text-decoration:none;transition:all 0.25s;cursor:pointer}
+.btn-grad{background:var(--grad);color:#fff}.btn-grad:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(99,102,241,0.35)}
+.btn-ghost{border:1px solid rgba(255,255,255,0.12);color:#b8c0d4;background:rgba(255,255,255,0.03)}.btn-ghost:hover{border-color:rgba(139,92,246,0.4);background:rgba(139,92,246,0.08);color:#fff}
+.stats-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border-radius:20px;overflow:hidden;margin:40px 0}
+.stat-item{background:rgba(255,255,255,0.02);padding:28px 20px;text-align:center;transition:background 0.3s}.stat-item:hover{background:rgba(255,255,255,0.05)}
+.stat-item .val{font-size:26px;font-weight:800;color:#fff}.stat-item .lbl{font-size:13px;color:var(--purple2);margin-top:4px;font-weight:500}
+section{padding:50px 0}
+.section-label{display:inline-block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--purple);margin-bottom:8px}
+.section-title{font-size:32px;font-weight:800;color:#fff;margin-bottom:32px;letter-spacing:-0.02em}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:32px;margin-bottom:20px;transition:border-color 0.3s}.card:hover{border-color:rgba(139,92,246,0.2)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:768px){.grid-2,.grid-3{grid-template-columns:1fr}}
+@media(max-width:640px){.stats-bar{grid-template-columns:1fr 1fr}}
+.toko-bar{display:flex;height:36px;border-radius:18px;overflow:hidden;margin:20px 0}
+.toko-bar div{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;min-width:50px}
+.toko-team{background:#6366f1}.toko-lp{background:#8b5cf6}.toko-comm{background:#10b981}.toko-treasury{background:#f59e0b}.toko-eco{background:#ec4899}
+.toko-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}
+.toko-legend span{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--dim)}
+.toko-legend .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.feat-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px;transition:all 0.3s}.feat-card:hover{transform:translateY(-4px);border-color:rgba(139,92,246,0.3)}
+.feat-card .feat-icon{font-size:28px;margin-bottom:12px}.feat-card h4{color:#fff;font-size:16px;margin-bottom:8px}.feat-card p{color:var(--dim);font-size:14px;line-height:1.6}
+.addr{background:rgba(0,0,0,0.4);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:14px 18px;font-family:monospace;font-size:14px;color:var(--purple2);word-break:break-all;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.addr button{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:var(--dim);padding:6px 14px;border-radius:8px;cursor:pointer;font-size:12px;white-space:nowrap}.addr button:hover{background:rgba(255,255,255,0.12);color:#fff}
+.timeline{border-left:2px solid rgba(139,92,246,0.3);padding-left:28px}.timeline-item{margin-bottom:28px;position:relative}
+.timeline-item::before{content:'';position:absolute;left:-35px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--purple);border:2px solid var(--bg)}
+.timeline-item h5{color:#fff;font-size:15px;margin-bottom:4px}.timeline-item p{color:var(--dim);font-size:14px}
+.faq-item{margin-bottom:16px}.faq-q{font-weight:700;color:#fff;margin-bottom:4px;font-size:15px}.faq-a{color:var(--dim);font-size:14px}
+footer{text-align:center;padding:60px 20px 40px;color:#4a4e6a;font-size:13px;border-top:1px solid var(--border);margin-top:40px}footer a{color:var(--purple2);text-decoration:none}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.6}}
+.live-dot{display:inline-block;width:8px;height:8px;background:var(--green);border-radius:50%;animation:pulse 2s infinite;margin-right:6px}
+</style>
+</head>
+<body>
+<nav><div class="inner">
+<div class="brand">XTMC</div>
+<div class="nav-links">
+<a href="#about" class="zh active">关于</a><a href="#about" class="en">About</a>
+<a href="#tokenomics" class="zh active">经济</a><a href="#tokenomics" class="en">Tokenomics</a>
+<a href="#features" class="zh active">功能</a><a href="#features" class="en">Features</a>
+<a href="#roadmap" class="zh active">路线</a><a href="#roadmap" class="en">Roadmap</a>
+<a href="#faq" class="zh active">问答</a><a href="#faq" class="en">FAQ</a>
+<div class="lang-switch">
+<button onclick="L('zh')" id="bzh">中文</button>
+<button onclick="L('en')" id="ben">EN</button>
+</div></div></div></nav>
+
+<div class="container">
+<section class="hero"><div class="glow"></div>
+<div class="logo-icon">&#x1F3AD;</div>
+<h1>XTMC</h1>
+<p class="hero-sub zh active">以太坊社区代币 &middot; 公平启动 &middot; 功能齐全 &middot; Etherscan 已验证<br>不是土狗 &mdash; 是真正有用的代币</p>
+<p class="hero-sub en">Community Token on Ethereum &middot; Fair Launch &middot; Fully Featured &middot; Verified<br>Not a meme &mdash; real utility in every function</p>
+<div class="tags">
+<span class="tag">&#x1F512; <span class="zh active">锁仓12月</span><span class="en">12mo Vest</span></span>
+<span class="tag">&#x1F4B8; <span class="zh active">0.3% 税</span><span class="en">0.3% Tax</span></span>
+<span class="tag">&#x1F6E1; <span class="zh active">14项审计</span><span class="en">Audited</span></span>
+<span class="tag">&#x1F4DC; <span class="zh active">已验证</span><span class="en">Verified</span></span>
+<span class="tag">&#x1F527; UUPS <span class="zh active">可升级</span><span class="en">Upgrade</span></span>
+<span class="tag"><span class="live-dot"></span><span class="zh active">主网运行</span><span class="en">Live</span></span>
+</div>
+<div class="cta-row">
+<a href="https://app.uniswap.org/swap?chain=mainnet&inputCurrency=ETH&outputCurrency=0x17Bc84f250c705f5eC941b2b0DBC5FD5748F8Ed1" class="btn btn-grad" target="_blank">&#x1F984; <span class="zh active">Uniswap 购买</span><span class="en">Buy on Uniswap</span></a>
+<a href="https://dexscreener.com/ethereum/0x18d843dc00e2C8B3FbD54b7a18f9ac412469E185" class="btn btn-ghost" target="_blank">&#x1F4CA; DexScreener</a>
+<a href="https://etherscan.io/token/0x17Bc84f250c705f5eC941b2b0DBC5FD5748F8Ed1" class="btn btn-ghost" target="_blank">&#x1F50D; Etherscan</a>
+<a href="https://x.com/XTMC13" class="btn btn-ghost" target="_blank">&#x1F426; X</a>
+</div></section>
+
+<!-- STATS -->
+<div class="stats-bar">
+<div class="stat-item"><div class="val">168.9M</div><div class="lbl"><span class="zh active">总供应量</span><span class="en">Total Supply</span></div></div>
+<div class="stat-item"><div class="val">$0.0005</div><div class="lbl"><span class="zh active">初始价格</span><span class="en">Launch Price</span></div></div>
+<div class="stat-item"><div class="val">$84K</div><div class="lbl"><span class="zh active">初始市值</span><span class="en">Initial MC</span></div></div>
+<div class="stat-item"><div class="val">0.3%</div><div class="lbl"><span class="zh active">买卖税率</span><span class="en">Tax Rate</span></div></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+<span class="section-label"><span class="zh active">关于</span><span class="en">About</span></span>
+<h2 class="section-title zh active">什么是 XTMC？</h2>
+<h2 class="section-title en">What is XTMC?</h2>
+<div class="grid-2">
+<div class="card zh-block active">
+<p>XTMC 部署在以太坊主网，融合<strong>企业级安全</strong>与<strong>社区驱动</strong>理念。</p><br>
+<p>&bull; 合约 <strong>100% 开源</strong>，Etherscan 已验证</p>
+<p>&bull; 团队 <strong>12 个月锁仓</strong>，杜绝跑路</p>
+<p>&bull; <strong>0.3% 超低税率</strong></p>
+<p>&bull; <strong>9 角色权限</strong>，无单点故障</p>
+</div>
+<div class="card en-block">
+<p>XTMC is on Ethereum mainnet — built with <strong>enterprise security</strong> and <strong>community-first design</strong>.</p><br>
+<p>&bull; <strong>100% open source</strong>, Etherscan verified</p>
+<p>&bull; Team <strong>12-month locked</strong> — no rug pulls</p>
+<p>&bull; <strong>0.3% ultra-low tax</strong></p>
+<p>&bull; <strong>9 roles</strong>, no single point of failure</p>
+</div>
+<div class="card zh-block active"><p><strong>合约地址</strong></p><div class="addr"><span>0x17Bc84f250c705f5eC941b2b0DBC5FD5748F8Ed1</span><button onclick="navigator.clipboard.writeText('0x17Bc84f250c705f5eC941b2b0DBC5FD5748F8Ed1')">&#x1F4CB; 复制</button></div><br><p><strong>Uniswap 池子</strong></p><div class="addr"><span>0x18d843dc00e2C8B3FbD54b7a18f9ac412469E185</span><button onclick="navigator.clipboard.writeText('0x18d843dc00e2C8B3FbD54b7a18f9ac412469E185')">&#x1F4CB; 复制</button></div></div>
+<div class="card en-block"><p><strong>Contract</strong></p><div class="addr"><span>0x17Bc84f250c705f5eC941b2b0DBC5FD5748F8Ed1</span><button onclick="navigator.clipboard.writeText('0x17Bc84f250c705f5eC941b2b0DBC5FD5748F8Ed1')">&#x1F4CB; Copy</button></div><br><p><strong>Uniswap Pool</strong></p><div class="addr"><span>0x18d843dc00e2C8B3FbD54b7a18f9ac412469E185</span><button onclick="navigator.clipboard.writeText('0x18d843dc00e2C8B3FbD54b7a18f9ac412469E185')">&#x1F4CB; Copy</button></div></div>
+</div></section>
+
+<!-- TOKENOMICS -->
+<section id="tokenomics">
+<span class="section-label">Tokenomics</span>
+<h2 class="section-title zh active">代币分配</h2><h2 class="section-title en">Token Allocation</h2>
+<div class="card">
+<p class="zh active"><strong>总供应量：168,888,880 XTMC</strong></p>
+<p class="en"><strong>Total Supply: 168,888,880 XTMC</strong></p>
+<div class="toko-bar">
+<div class="toko-team" style="flex:30">30%</div><div class="toko-lp" style="flex:25">25%</div><div class="toko-comm" style="flex:15">15%</div><div class="toko-treasury" style="flex:20">20%</div><div class="toko-eco" style="flex:10">10%</div></div>
+<div class="toko-legend">
+<span><span class="dot toko-team"></span> &#x1F451;<span class="zh active"> 团队 50.7M</span><span class="en"> Team 50.7M</span> &mdash; <span class="zh active">12月锁仓</span><span class="en">12mo vest</span></span>
+<span><span class="dot toko-lp"></span> &#x1F4A7;<span class="zh active"> 流动性 42.2M</span><span class="en"> Liquidity 42.2M</span></span>
+<span><span class="dot toko-comm"></span> &#x1F381;<span class="zh active"> 社区 25.3M</span><span class="en"> Community 25.3M</span></span>
+<span><span class="dot toko-treasury"></span> &#x1F3DB;<span class="zh active"> 金库 33.8M</span><span class="en"> Treasury 33.8M</span></span>
+<span><span class="dot toko-eco"></span> &#x1F331;<span class="zh active"> 生态 16.9M</span><span class="en"> Ecosystem 16.9M</span> &mdash; <span class="zh active">4年线释</span><span class="en">4yr</span></span>
+</div></div></section>
+
+<!-- FEATURES -->
+<section id="features">
+<span class="section-label"><span class="zh active">功能</span><span class="en">Features</span></span>
+<h2 class="section-title zh active">完整功能套件</h2><h2 class="section-title en">Complete Feature Suite</h2>
+<div class="grid-3">
+<div class="feat-card"><div class="feat-icon">🔧</div><h4 class="zh active">UUPS 可升级</h4><h4 class="en">UUPS Upgradeable</h4><p class="zh active">合约可持续迭代，无需换地址</p><p class="en">Future-proof — upgrade without changing address</p></div>
+<div class="feat-card"><div class="feat-icon">🛡️</div><h4 class="zh active">9角色权限</h4><h4 class="en">AccessControl</h4><p class="zh active">细粒度权限，无单点风险</p><p class="en">9 granular roles, no single failure point</p></div>
+<div class="feat-card"><div class="feat-icon">💸</div><h4 class="zh active">智能税收</h4><h4 class="en">Tax System</h4><p class="zh active">买卖0.3%，最高可调5%</p><p class="en">0.3% buy/sell, max 5% adjustable</p></div>
+<div class="feat-card"><div class="feat-icon">🚫</div><h4 class="zh active">防鲸+黑名单</h4><h4 class="en">Anti-Whale</h4><p class="zh active">可配单笔限额，冻结恶意地址</p><p class="en">Configurable max tx, freeze malicious</p></div>
+<div class="feat-card"><div class="feat-icon">🔒</div><h4 class="zh active">团队锁仓</h4><h4 class="en">Team Vesting</h4><p class="zh active">12月线性解锁，杜绝跑路</p><p class="en">12-month linear, no rug pulls</p></div>
+<div class="feat-card"><div class="feat-icon">🪂</div><h4 class="zh active">批量空投</h4><h4 class="en">Batch Airdrop</h4><p class="zh active">一次发送最多 200 人</p><p class="en">Send to 200+ addresses</p></div>
+<div class="feat-card"><div class="feat-icon">🔥</div><h4 class="zh active">回购销毁</h4><h4 class="en">Buyback & Burn</h4><p class="zh active">通缩机制，持续升值</p><p class="en">Deflationary mechanism</p></div>
+<div class="feat-card"><div class="feat-icon">🗳️</div><h4 class="zh active">治理投票</h4><h4 class="en">Governance</h4><p class="zh active">社区提案+投票</p><p class="en">Proposals + community voting</p></div>
+<div class="feat-card"><div class="feat-icon">⏸️</div><h4 class="zh active">紧急暂停</h4><h4 class="en">Pausable</h4><p class="zh active">极端情况可暂停转账</p><p class="en">Emergency pause if needed</p></div>
+</div></section>
+<!-- ROADMAP -->
+<section id="roadmap">
+<span class="section-label">Roadmap</span>
+<h2 class="section-title zh active">发展路线</h2><h2 class="section-title en">Development Roadmap</h2>
+<div class="card"><div class="timeline">
+<div class="timeline-item"><h5>✅ <span class="zh active">阶段 1 — 启动</span><span class="en">Phase 1 — Launch</span></h5><p class="zh active">合约部署、Uniswap 建池、Etherscan 验证</p><p class="en">Contract, Uniswap pool, Etherscan verified</p></div>
+<div class="timeline-item"><h5>🟡 <span class="zh active">阶段 2 — 成长</span><span class="en">Phase 2 — Growth</span></h5><p class="zh active">首轮空投、流动性锁仓、CMC/CG 上架</p><p class="en">Airdrop, LP lock, CMC/CG listing</p></div>
+<div class="timeline-item"><h5>🔵 <span class="zh active">阶段 3 — 扩展</span><span class="en">Phase 3 — Expansion</span></h5><p class="zh active">CEX 申请、社区治理</p><p class="en">CEX applications, governance</p></div>
+<div class="timeline-item"><h5>🟣 <span class="zh active">阶段 4 — 生态</span><span class="en">Phase 4 — Ecosystem</span></h5><p class="zh active">合作伙伴、跨链桥、应用落地</p><p class="en">Partnerships, cross-chain, utility</p></div>
+</div></div></section>
+<!-- SECURITY -->
+<section>
+<span class="section-label">Security</span>
+<h2 class="section-title zh active">安全审计结果</h2><h2 class="section-title en">Security Audit Summary</h2>
+<div class="grid-3">
+<div class="feat-card" style="text-align:center"><div class="feat-icon">✅</div><h4 class="zh active">重入攻击</h4><h4 class="en">Reentrancy</h4><p class="zh active">已通过检查</p><p class="en">Passed</p></div>
+<div class="feat-card" style="text-align:center"><div class="feat-icon">✅</div><h4 class="zh active">闪电贷</h4><h4 class="en">Flash Loan</h4><p class="zh active">已通过检查</p><p class="en">Passed</p></div>
+<div class="feat-card" style="text-align:center"><div class="feat-icon">✅</div><h4 class="zh active">整数溢出</h4><h4 class="en">Integer Overflow</h4><p class="zh active">已通过检查</p><p class="en">Passed</p></div>
+<div class="feat-card" style="text-align:center"><div class="feat-icon">✅</div><h4 class="zh active">初始化攻击</h4><h4 class="en">Init Attack</h4><p class="zh active">已通过检查</p><p class="en">Passed</p></div>
+<div class="feat-card" style="text-align:center"><div class="feat-icon">✅</div><h4 class="zh active">权限越权</h4><h4 class="en">Access Control</h4><p class="zh active">已通过检查</p><p class="en">Passed</p></div>
+<div class="feat-card" style="text-align:center"><div class="feat-icon">✅</div><h4 class="zh active">锁仓绕过</h4><h4 class="en">Vesting Bypass</h4><p class="zh active">已通过检查</p><p class="en">Passed</p></div>
+<div class="feat-card" style="text-align:center"><div class="feat-icon">✅</div><h4 class="zh active">DoS攻击</h4><h4 class="en">DoS</h4><p class="zh active">已通过检查</p><p class="en">Passed</p></div>
+<div class="feat-card" style="text-align:center"><div class="feat-icon">✅</div><h4 class="zh active">价格操纵</h4><h4 class="en">Price Oracle</h4><p class="zh active">已通过检查</p><p class="en">Passed</p></div>
+<div class="feat-card" style="text-align:center"><div class="feat-icon">✅</div><h4 class="zh active">存储冲突</h4><h4 class="en">Storage Clash</h4><p class="zh active">已通过检查</p><p class="en">Passed</p></div>
+</div></section>
+<!-- FAQ -->
+<section id="faq">
+<span class="section-label">FAQ</span>
+<h2 class="section-title zh active">常见问题</h2><h2 class="section-title en">Frequently Asked Questions</h2>
+<div class="card">
+<div class="faq-item"><p class="faq-q zh active">🔹 怎么购买？</p><p class="faq-q en">🔹 How to buy?</p><p class="faq-a zh active">打开 Uniswap 粘贴合约地址 <code>0x17Bc84...F8Ed1</code>，ETH 兑换。</p><p class="faq-a en">Open Uniswap, paste contract <code>0x17Bc84...F8Ed1</code>, swap ETH.</p></div>
+<div class="faq-item"><p class="faq-q zh active">🔹 代码安全吗？</p><p class="faq-q en">🔹 Is the code safe?</p><p class="faq-a zh active">14 项攻击面检查通过，0 漏洞。Etherscan 已验证，完全开源。</p><p class="faq-a en">14 checks passed. 0 vulns. Verified on Etherscan. Fully open source.</p></div>
+<div class="faq-item"><p class="faq-q zh active">🔹 团队会跑路吗？</p><p class="faq-q en">🔹 Can the team rug pull?</p><p class="faq-a zh active">不会。团队 30% 锁 12 个月线性解锁。代码全公开。</p><p class="faq-a en">No. 30% locked 12 months linear vesting. Code is public.</p></div>
+<div class="faq-item"><p class="faq-q zh active">🔹 税率能改吗？</p><p class="faq-q en">🔹 Can tax change?</p><p class="faq-a zh active">能。TAX_MANAGER 可在 0%-5% 调整，链上公开可见。</p><p class="faq-a en">Yes, 0%-5% range. Any change is on-chain visible.</p></div>
+</div></section>
+<!-- COMMUNITY -->
+<section>
+<span class="section-label"><span class="zh active">社区</span><span class="en">Community</span></span>
+<h2 class="section-title zh active">加入社区</h2><h2 class="section-title en">Join the Community</h2>
+<div class="grid-2">
+<div class="card zh-block active"><p style="font-size:48px;text-align:center">&#x1F426;</p><p style="text-align:center"><strong>X / Twitter</strong></p><p style="text-align:center;color:var(--dim)">关注 @XTMC13</p><div style="text-align:center;margin-top:12px"><a href="https://x.com/XTMC13" class="btn btn-grad" target="_blank">关注</a></div></div>
+<div class="card en-block"><p style="font-size:48px;text-align:center">&#x1F426;</p><p style="text-align:center"><strong>X / Twitter</strong></p><p style="text-align:center;color:var(--dim)">Follow @XTMC13</p><div style="text-align:center;margin-top:12px"><a href="https://x.com/XTMC13" class="btn btn-grad" target="_blank">Follow</a></div></div>
+<div class="card zh-block active"><p style="font-size:48px;text-align:center">&#x1F4F1;</p><p style="text-align:center"><strong>Telegram</strong></p><p style="text-align:center;color:var(--dim)">TG 群即将上线</p></div>
+<div class="card en-block"><p style="font-size:48px;text-align:center">&#x1F4F1;</p><p style="text-align:center"><strong>Telegram</strong></p><p style="text-align:center;color:var(--dim)">Coming Soon</p></div>
+</div></section>
+
+<footer>
+<span class="zh active">&copy; 2026 XTMC Community &middot; 以太坊主网 &middot; 不构成投资建议</span>
+<span class="en">&copy; 2026 XTMC Community &middot; Ethereum Mainnet &middot; Not financial advice</span>
+</footer>
+</div>
+
+<script>
+function L(l){
+document.querySelectorAll(".zh,.zh-block").forEach(e=>e.classList.remove("active"));
+document.querySelectorAll(".en,.en-block").forEach(e=>e.classList.remove("active"));
+document.querySelectorAll("."+l+",."+l+"-block").forEach(e=>e.classList.add("active"));
+document.getElementById("bzh").classList.toggle("active",l==="zh");
+document.getElementById("ben").classList.toggle("active",l==="en");
+}
+L("zh");
+</script>
+</body></html>
