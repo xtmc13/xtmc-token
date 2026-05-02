@@ -1,0 +1,49 @@
+{
+  "network": "Ethereum Mainnet",
+  "proxyType": "ERC-1967 UUPS (via-IR)",
+  "tokenAddress": "0x51e0DAdbcB76371617F8eAF582e3c05f9F24b4b7",
+  "implementationAddress": "0xC4414494D53C6BD5B2E4e12E58508E2d24DBd0E7",
+  "deployer": "0xfD9935533de86283e90C3d7D4482896cb0DcA9bc",
+  "tx1": "0x87eb4fa49cb2e465299eac7ab51493deaaf93b0ec32e91380f90daeee3398d56",
+  "tx2": "0x87c34de17e055bb7789c6c24952adef65996345b9a42a60178e24e1addf11ae0",
+  "name": "XTMC Token",
+  "symbol": "XTMC",
+  "totalSupply": "168888880000000000000000000",
+  "decimals": 18,
+  "deployedAt": "2026-05-01T07:04:21.170Z",
+  "allocation": {
+    "team": {
+      "pct": 30,
+      "amount": "50666664000000000000000000",
+      "vesting": "365 days linear"
+    },
+    "liquidity": {
+      "pct": 25,
+      "amount": "42222220000000000000000000"
+    },
+    "community": {
+      "pct": 15,
+      "amount": "25333332000000000000000000"
+    },
+    "treasury": {
+      "pct": 20,
+      "amount": "33777776000000000000000000"
+    },
+    "ecosystem": {
+      "pct": 10,
+      "amount": "16888888000000000000000000",
+      "vesting": "4 years linear, held by contract"
+    }
+  },
+  "features": [
+    "UUPS",
+    "AccessControl",
+    "Tax0.3%",
+    "Blacklist",
+    "Vesting",
+    "Airdrop",
+    "LiquidityLock",
+    "Buyback&Burn",
+    "Governance"
+  ]
+}
